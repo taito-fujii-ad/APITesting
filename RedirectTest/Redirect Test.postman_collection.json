@@ -1,0 +1,54 @@
+{
+	"info": {
+		"_postman_id": "3a7d252c-9a14-4a01-953a-e07cebe7c1d6",
+		"name": "Redirect Test2",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39186133",
+		"_collection_link": "https://sso555-9402.postman.co/workspace/SSO-Workspace~5d387794-e6d3-4fce-86af-aa5b1fca3230/collection/39186133-3a7d252c-9a14-4a01-953a-e07cebe7c1d6?action=share&source=collection_link&creator=39186133"
+	},
+	"item": [
+		{
+			"name": "Assert30x",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// すべてのレスポンスヘッダーを確認\r",
+							"console.log(\"[\" + pm.iterationData.get(\"id\") + \"]:\" + pm.iterationData.get(\"From\")+ \" To \" + pm.iterationData.get(\"To\"));\r",
+							"console.log(pm.response.headers);\r",
+							"\r",
+							"// リダイレクトの詳細を確認\r",
+							"var redirectUrl = pm.response.headers.get(\"Location\");\r",
+							"console.log(\"Location:\" + redirectUrl);\r",
+							"\r",
+							"// ステータスコードのチェック\r",
+							"pm.test(\"Assert Status Code\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([301, 302]);\r",
+							"});\r",
+							"\r",
+							"// リダイレクト先のチェック\r",
+							"pm.test(\"Assert Url as [\" + redirectUrl + \"]\", function () {\r",
+							"    pm.expect(redirectUrl).to.equal(pm.iterationData.get(\"To\"));\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{From}}",
+					"host": [
+						"{{From}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
